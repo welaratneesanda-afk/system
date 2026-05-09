@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SYSTEM v4 — HUNTER: WELARATNE</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Noto+Sans+JP:wght@300;400;700&display=swap');
+:root{--blue:#00cfff;--purple:#6a00ff;--purple2:#a855f7;--gold:#fbbf24;--red:#ff2251;--green:#00ff88;--bg:#04040f;--panel:rgba(6,6,24,0.93);--border:rgba(0,207,255,0.22);}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:#d4e4ff;font-family:'Share Tech Mono',monospace;min-height:100vh;overflow-x:hidden;}
+body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.07) 2px,rgba(0,0,0,0.07) 4px);pointer-events:none;z-index:9999;}
+.bg-layer{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 70% 60% at 15% 10%,rgba(106,0,255,0.2) 0%,transparent 65%),radial-gradient(ellipse 60% 50% at 85% 90%,rgba(0,207,255,0.12) 0%,transparent 60%);}
+.grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0.05;background-image:linear-gradient(rgba(0,207,255,1) 1px,transparent 1px),linear-gradient(90deg,rgba(0,207,255,1) 1px,transparent 1px);background-size:60px 60px;animation:gridShift 20s linear infinite;}
+@keyframes gridShift{from{background-position:0 0;}to{background-position:60px 60px;}}
+#particles{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+.pt{position:absolute;border-radius:50%;animation:ptFloat linear infinite;opacity:0;}
+@keyframes ptFloat{0%{transform:translateY(110vh) scale(0);opacity:0;}5%{opacity:1;}95%{opacity:0.5;}100%{transform:translateY(-10vh) scale(1.2);opacity:0;}}
+.wrap{position:relative;z-index:10;max-width:960px;margin:0 auto;padding:0 16px 120px;}
+
+/* ── HEADER ── */
+.sys-header{text-align:center;padding:32px 16px 24px;border-bottom:1px solid var(--border);position:relative;z-index:10;}
+.jp-sub{font-family:'Noto Sans JP',sans-serif;font-size:0.6rem;letter-spacing:0.5em;color:rgba(0,207,255,0.4);margin-bottom:10px;}
+.sys-title{font-family:'Orbitron',monospace;font-weight:900;font-size:clamp(1.3rem,5vw,2.5rem);letter-spacing:0.15em;color:#fff;text-shadow:0 0 20px var(--blue),0 0 50px rgba(0,207,255,0.5);animation:titleBreath 4s ease-in-out infinite;}
+@keyframes titleBreath{0%,100%{text-shadow:0 0 20px var(--blue),0 0 50px rgba(0,207,255,0.5);}50%{text-shadow:0 0 40px var(--blue),0 0 90px rgba(0,207,255,0.7),0 0 120px rgba(106,0,255,0.4);}}
+.glitch{position:relative;display:inline-block;}
+.glitch::before,.glitch::after{content:attr(data-text);position:absolute;top:0;left:0;right:0;overflow:hidden;clip-path:inset(0 0 100% 0);}
+.glitch::before{color:var(--blue);animation:glitchTop 4s steps(1) infinite;text-shadow:none;}
+.glitch::after{color:var(--red);animation:glitchBot 4s steps(1) infinite;text-shadow:none;}
+@keyframes glitchTop{0%,90%,100%{clip-path:inset(0 0 100% 0);transform:translateX(0);}91%{clip-path:inset(0 0 60% 0);transform:translateX(-3px);}93%{clip-path:inset(30% 0 40% 0);transform:translateX(3px);}95%{clip-path:inset(0 0 100% 0);transform:translateX(0);}}
+@keyframes glitchBot{0%,92%,100%{clip-path:inset(100% 0 0 0);transform:translateX(0);}93%{clip-path:inset(70% 0 0 0);transform:translateX(2px);}95%{clip-path:inset(50% 0 20% 0);transform:translateX(-2px);}97%{clip-path:inset(100% 0 0 0);transform:translateX(0);}}
+.sys-tagline{font-size:0.65rem;letter-spacing:0.3em;color:rgba(168,85,247,0.7);margin-top:10px;}
+.countdown-bar{background:rgba(255,34,81,0.06);border:1px solid rgba(255,34,81,0.25);border-radius:4px;padding:13px 20px;margin:16px 0 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;position:relative;overflow:hidden;}
+.countdown-bar::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--red);box-shadow:0 0 10px var(--red);animation:redPulse 1s ease-in-out infinite;}
+@keyframes redPulse{0%,100%{opacity:1;}50%{opacity:0.3;}}
+.cd-label{color:var(--red);font-size:0.6rem;letter-spacing:0.3em;}
+.cd-timer{font-family:'Orbitron',monospace;font-size:1.1rem;color:#fff;letter-spacing:0.1em;}
+.cd-target{font-size:0.6rem;color:rgba(255,34,81,0.6);letter-spacing:0.2em;}
+
+/* ── PANEL ── */
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:3px;position:relative;overflow:hidden;backdrop-filter:blur(12px);margin-bottom:16px;}
+.panel::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--blue),var(--purple),transparent);opacity:0.8;}
+.panel.gold-panel::before{background:linear-gradient(90deg,transparent,var(--gold),rgba(255,34,81,0.6),transparent);}
+.panel.green-panel::before{background:linear-gradient(90deg,transparent,var(--green),var(--blue),transparent);}
+.panel.purple-panel::before{background:linear-gradient(90deg,transparent,var(--purple2),var(--purple),transparent);}
+.panel.red-panel::before{background:linear-gradient(90deg,transparent,var(--red),var(--gold),transparent);}
+.panel-body{padding:22px 20px;}
+
+/* ── SEC TITLE ── */
+.sec-title{font-family:'Orbitron',monospace;font-size:0.72rem;font-weight:700;letter-spacing:0.28em;color:var(--blue);display:flex;align-items:center;gap:10px;padding-bottom:12px;margin-bottom:16px;border-bottom:1px solid var(--border);flex-wrap:wrap;}
+.sec-title::before{content:'';display:inline-block;width:3px;height:18px;background:var(--blue);box-shadow:0 0 8px var(--blue);flex-shrink:0;}
+.sec-title.gold-title{color:var(--gold);}.sec-title.gold-title::before{background:var(--gold);box-shadow:0 0 8px var(--gold);}
+.sec-title.green-title{color:var(--green);}.sec-title.green-title::before{background:var(--green);box-shadow:0 0 8px var(--green);}
+.sec-title.purple-title{color:var(--purple2);}.sec-title.purple-title::before{background:var(--purple2);box-shadow:0 0 8px var(--purple2);}
+.sec-title.red-title{color:var(--red);}.sec-title.red-title::before{background:var(--red);box-shadow:0 0 8px var(--red);}
+.sec-title .accent{color:var(--purple2);margin-left:auto;font-size:0.56rem;}
+
+/* ── PLAYER ── */
+.player-grid{display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:start;}
+.avatar-wrap{width:88px;height:88px;border:2px solid var(--blue);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:2.8rem;background:linear-gradient(135deg,#06061a,#120025);box-shadow:0 0 25px rgba(0,207,255,0.3),inset 0 0 30px rgba(106,0,255,0.1);position:relative;flex-shrink:0;animation:avatarGlow 3s ease-in-out infinite;}
+@keyframes avatarGlow{0%,100%{box-shadow:0 0 25px rgba(0,207,255,0.3);}50%{box-shadow:0 0 45px rgba(0,207,255,0.6);}}
+.avatar-rank-tag{position:absolute;bottom:-1px;left:-1px;right:-1px;background:var(--blue);color:#04040f;font-family:'Orbitron',monospace;font-size:0.48rem;font-weight:900;text-align:center;padding:2px 0;letter-spacing:0.2em;}
+.player-info .name{font-family:'Orbitron',monospace;font-weight:900;font-size:1.45rem;color:#fff;letter-spacing:0.08em;}
+.player-info .subtitle{font-size:0.6rem;color:rgba(0,207,255,0.6);letter-spacing:0.28em;margin:4px 0 10px;}
+.status-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;}
+.pill{font-size:0.58rem;letter-spacing:0.12em;padding:3px 10px;border-radius:2px;}
+.pill-blue{border:1px solid rgba(0,207,255,0.4);color:var(--blue);background:rgba(0,207,255,0.06);}
+.pill-gold{border:1px solid rgba(251,191,36,0.4);color:var(--gold);background:rgba(251,191,36,0.06);}
+.pill-red{border:1px solid rgba(255,34,81,0.4);color:var(--red);background:rgba(255,34,81,0.06);}
+.pill-purple{border:1px solid rgba(168,85,247,0.4);color:var(--purple2);background:rgba(168,85,247,0.06);}
+.rank-display{text-align:right;min-width:90px;}
+.rank-now{font-family:'Orbitron',monospace;font-size:1.8rem;font-weight:900;color:var(--gold);line-height:1;}
+.rank-label{font-size:0.5rem;letter-spacing:0.25em;color:rgba(251,191,36,0.5);margin-top:2px;}
+.rank-gap-text{font-size:0.6rem;color:var(--red);margin-top:8px;}
+.rank-target-text{font-family:'Orbitron',monospace;font-size:0.78rem;color:rgba(255,34,81,0.7);}
+.rank-progress{margin-top:16px;}
+.rp-labels{display:flex;justify-content:space-between;font-size:0.56rem;color:rgba(212,228,255,0.4);margin-bottom:6px;}
+.rp-track{height:12px;background:rgba(255,255,255,0.04);border:1px solid rgba(0,207,255,0.15);border-radius:6px;overflow:hidden;}
+.rp-fill{height:100%;background:linear-gradient(90deg,#6a00ff,#00cfff,#00ff88);border-radius:6px;transition:width 2s cubic-bezier(0.22,1,0.36,1);position:relative;}
+.rp-fill::after{content:'';position:absolute;right:0;top:0;bottom:0;width:6px;background:white;filter:blur(3px);opacity:0.8;animation:tipPulse 1s ease-in-out infinite;}
+@keyframes tipPulse{0%,100%{opacity:0.8;}50%{opacity:0.3;}}
+.rp-milestone{display:flex;justify-content:space-between;margin-top:4px;font-size:0.5rem;color:rgba(212,228,255,0.25);}
+.mana-section{margin-top:14px;}
+.mana-label{display:flex;justify-content:space-between;font-size:0.6rem;letter-spacing:0.18em;margin-bottom:5px;}
+.mana-label span:first-child{color:var(--blue);}
+.mana-label span:last-child{color:#fff;font-family:'Orbitron',monospace;}
+.mana-track{height:8px;border:1px solid rgba(0,207,255,0.2);border-radius:4px;overflow:hidden;background:rgba(0,207,255,0.03);}
+.mana-fill{height:100%;background:linear-gradient(90deg,#6a00ff,#00aaff,#00ffcc);border-radius:4px;animation:manaFlow 2s ease-in-out infinite alternate;}
+@keyframes manaFlow{from{filter:brightness(1);}to{filter:brightness(1.3);}}
+
+/* ── RAID TABS ── */
+.raid-tabs{display:flex;gap:0;border-bottom:1px solid var(--border);}
+.raid-tab{flex:1;padding:12px 8px;text-align:center;font-family:'Orbitron',monospace;font-size:0.6rem;letter-spacing:0.15em;color:rgba(212,228,255,0.4);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all 0.2s;background:transparent;border-top:none;border-left:none;border-right:none;}
+.raid-tab:hover{color:var(--blue);}
+.raid-tab.active{color:var(--blue);border-bottom-color:var(--blue);}
+.raid-tab.chem.active{color:#ff6bff;border-bottom-color:#ff6bff;}
+.raid-tab.maths.active{color:var(--gold);border-bottom-color:var(--gold);}
+.raid-tab.phys.active{color:#00ffcc;border-bottom-color:#00ffcc;}
+.raid-content{display:none;padding:18px;}
+.raid-content.active{display:block;}
+
+/* ── PAPER ACCORDION ── */
+.paper-year-block{margin-bottom:10px;border:1px solid rgba(0,207,255,0.1);border-radius:3px;overflow:hidden;transition:all 0.2s;}
+.paper-year-block.completed{border-color:rgba(0,255,136,0.2);}
+.paper-year-block.active-year{border-color:rgba(251,191,36,0.35);animation:currentPulse 2s ease-in-out infinite;}
+@keyframes currentPulse{0%,100%{border-color:rgba(251,191,36,0.35);}50%{border-color:rgba(251,191,36,0.7);box-shadow:0 0 12px rgba(251,191,36,0.1);}}
+.paper-year-header{display:flex;align-items:center;gap:12px;padding:13px 16px;cursor:pointer;background:rgba(255,255,255,0.01);transition:background 0.2s;}
+.paper-year-header:hover{background:rgba(0,207,255,0.04);}
+.paper-year-block.completed .paper-year-header{background:rgba(0,255,136,0.02);}
+.paper-year-block.active-year .paper-year-header{background:rgba(251,191,36,0.03);}
+.year-label{font-family:'Orbitron',monospace;font-size:1rem;font-weight:700;color:#fff;flex:1;}
+.paper-year-block.completed .year-label{color:rgba(0,255,136,0.8);}
+.paper-year-block.active-year .year-label{color:var(--gold);}
+.year-progress{display:flex;align-items:center;gap:8px;}
+.year-prog-bar{width:80px;height:5px;background:rgba(255,255,255,0.07);border-radius:3px;overflow:hidden;}
+.year-prog-fill{height:100%;border-radius:3px;transition:width 0.4s ease;}
+.year-prog-chem{background:linear-gradient(90deg,#a855f7,#ff6bff);}
+.year-prog-phys{background:linear-gradient(90deg,#00cfff,#00ffcc);}
+.year-prog-maths{background:linear-gradient(90deg,#fbbf24,#ff8c00);}
+.year-prog-label{font-size:0.58rem;color:rgba(212,228,255,0.4);white-space:nowrap;}
+.year-badge{font-size:0.52rem;padding:2px 8px;border-radius:2px;white-space:nowrap;letter-spacing:0.1em;}
+.year-badge-done{border:1px solid var(--green);color:var(--green);background:rgba(0,255,136,0.06);}
+.year-badge-active{border:1px solid var(--gold);color:var(--gold);background:rgba(251,191,36,0.06);animation:badgePulse 1.5s ease-in-out infinite;}
+@keyframes badgePulse{0%,100%{opacity:1;}50%{opacity:0.5;}}
+.year-badge-locked{border:1px solid rgba(212,228,255,0.12);color:rgba(212,228,255,0.25);}
+.year-chevron{font-size:0.7rem;color:rgba(212,228,255,0.3);transition:transform 0.25s;}
+.paper-year-block.open .year-chevron{transform:rotate(180deg);}
+
+/* SUB ITEMS */
+.paper-sub-list{display:none;border-top:1px solid rgba(0,207,255,0.08);padding:0;}
+.paper-year-block.open .paper-sub-list{display:block;}
+.sub-item{display:flex;align-items:center;gap:12px;padding:11px 16px 11px 32px;cursor:pointer;transition:background 0.15s;border-bottom:1px solid rgba(0,207,255,0.05);}
+.sub-item:last-child{border-bottom:none;}
+.sub-item:hover{background:rgba(0,207,255,0.04);}
+.sub-item.sub-done{background:rgba(0,255,136,0.02);}
+.sub-checkbox{width:20px;height:20px;border:2px solid rgba(0,207,255,0.3);border-radius:3px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.25s;font-size:11px;}
+.sub-item.sub-done .sub-checkbox{background:var(--green);border-color:var(--green);color:#04040f;font-weight:900;}
+.sub-info{flex:1;}
+.sub-name{font-size:0.82rem;color:#d4e4ff;font-weight:600;}
+.sub-item.sub-done .sub-name{color:rgba(0,255,136,0.7);text-decoration:line-through;text-decoration-color:rgba(0,255,136,0.3);}
+.sub-desc{font-size:0.58rem;color:rgba(212,228,255,0.38);margin-top:2px;letter-spacing:0.08em;}
+.sub-type{font-size:0.52rem;padding:2px 8px;border-radius:2px;letter-spacing:0.08em;white-space:nowrap;}
+.sub-type-mcq{border:1px solid rgba(0,207,255,0.25);color:var(--blue);background:rgba(0,207,255,0.05);}
+.sub-type-essay{border:1px solid rgba(168,85,247,0.25);color:var(--purple2);background:rgba(168,85,247,0.05);}
+.sub-type-structured{border:1px solid rgba(251,191,36,0.25);color:var(--gold);background:rgba(251,191,36,0.05);}
+.sub-type-pure{border:1px solid rgba(0,207,255,0.25);color:var(--blue);background:rgba(0,207,255,0.05);}
+.sub-type-applied{border:1px solid rgba(255,34,81,0.25);color:var(--red);background:rgba(255,34,81,0.05);}
+
+.raid-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px;}
+.rs-card{text-align:center;padding:12px 8px;border:1px solid var(--border);border-radius:3px;background:rgba(0,207,255,0.02);}
+.rs-num{font-family:'Orbitron',monospace;font-size:1.2rem;font-weight:900;color:var(--blue);}
+.rs-label{font-size:0.56rem;color:rgba(212,228,255,0.4);letter-spacing:0.12em;margin-top:3px;}
+
+/* ── PROOF LOG ── */
+.proof-form{display:flex;flex-direction:column;gap:14px;}
+.proof-textarea{width:100%;min-height:90px;background:rgba(0,207,255,0.03);border:1px solid rgba(0,207,255,0.2);border-radius:3px;color:#d4e4ff;font-family:'Share Tech Mono',monospace;font-size:0.8rem;padding:14px 16px;resize:vertical;outline:none;line-height:1.6;transition:border-color 0.2s;}
+.proof-textarea:focus{border-color:rgba(0,207,255,0.5);}
+.proof-textarea::placeholder{color:rgba(212,228,255,0.22);}
+.proof-meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+.proof-subject-sel{background:rgba(0,207,255,0.04);border:1px solid rgba(0,207,255,0.2);color:var(--blue);font-family:'Share Tech Mono',monospace;font-size:0.72rem;padding:8px 12px;border-radius:3px;outline:none;cursor:pointer;}
+.proof-subject-sel option{background:#07071c;color:#d4e4ff;}
+.proof-img-label{display:flex;align-items:center;gap:8px;cursor:pointer;border:1px solid rgba(0,207,255,0.2);border-radius:3px;padding:8px 12px;color:rgba(212,228,255,0.55);font-size:0.72rem;background:rgba(0,207,255,0.03);transition:all 0.2s;}
+.proof-img-label:hover{border-color:rgba(0,207,255,0.4);color:var(--blue);}
+#proofImgInput{display:none;}
+.img-preview{width:100%;max-height:180px;object-fit:contain;border:1px solid rgba(0,207,255,0.2);border-radius:3px;display:none;margin-top:6px;}
+.proof-submit{font-family:'Orbitron',monospace;font-size:0.7rem;font-weight:700;letter-spacing:0.2em;padding:13px 28px;border:1px solid var(--blue);background:rgba(0,207,255,0.06);color:var(--blue);cursor:pointer;border-radius:3px;transition:all 0.25s;position:relative;overflow:hidden;width:100%;}
+.proof-submit:hover{background:rgba(0,207,255,0.12);box-shadow:0 0 20px rgba(0,207,255,0.2);}
+.proof-submit:disabled{opacity:0.4;cursor:not-allowed;}
+.proof-submit.loading::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(0,207,255,0.15),transparent);animation:scanLoad 1s linear infinite;}
+@keyframes scanLoad{from{transform:translateX(-100%);}to{transform:translateX(100%);}}
+.sys-response{background:rgba(0,207,255,0.04);border:1px solid rgba(0,207,255,0.3);border-radius:3px;padding:18px;margin-top:14px;display:none;position:relative;overflow:hidden;}
+.sys-response.visible{display:block;animation:responseIn 0.4s ease;}
+@keyframes responseIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+.sys-response::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--blue),transparent);}
+.sys-response-header{font-family:'Orbitron',monospace;font-size:0.6rem;color:var(--blue);letter-spacing:0.3em;margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.sys-response-header::before{content:'▶';animation:blink 1s step-end infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
+.sys-response-text{font-size:0.8rem;line-height:1.75;color:#d4e4ff;white-space:pre-wrap;}
+.sys-rank-change{font-family:'Orbitron',monospace;font-size:0.9rem;margin-top:12px;text-align:center;letter-spacing:0.08em;}
+.rank-up{color:var(--green);}
+.rank-none{color:var(--red);}
+.proof-log{display:flex;flex-direction:column;gap:10px;margin-top:14px;max-height:300px;overflow-y:auto;}
+.proof-log::-webkit-scrollbar{width:3px;}
+.proof-log::-webkit-scrollbar-thumb{background:rgba(0,207,255,0.3);}
+.log-entry{padding:13px 16px;border:1px solid rgba(0,207,255,0.1);border-radius:3px;background:rgba(255,255,255,0.01);}
+.log-entry.chem{border-left:3px solid #ff6bff;}
+.log-entry.phys{border-left:3px solid #00ffcc;}
+.log-entry.maths{border-left:3px solid var(--gold);}
+.log-entry.general{border-left:3px solid var(--blue);}
+.log-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;margin-bottom:8px;font-size:0.56rem;color:rgba(212,228,255,0.38);}
+.log-proof-text{font-size:0.76rem;color:rgba(212,228,255,0.8);line-height:1.5;margin-bottom:6px;}
+.log-response{font-size:0.7rem;color:rgba(0,207,255,0.65);border-top:1px solid rgba(0,207,255,0.1);padding-top:6px;margin-top:6px;line-height:1.5;}
+.log-proof-img{max-width:100%;max-height:100px;object-fit:contain;border-radius:2px;margin-top:6px;border:1px solid rgba(0,207,255,0.15);}
+.no-log{text-align:center;color:rgba(212,228,255,0.22);font-size:0.72rem;padding:20px;letter-spacing:0.2em;}
+
+/* ── DAILY ASSIGNMENT ── */
+.daily-btn{font-family:'Orbitron',monospace;font-size:0.72rem;font-weight:700;letter-spacing:0.2em;padding:13px 28px;border:1px solid var(--gold);background:rgba(251,191,36,0.06);color:var(--gold);cursor:pointer;border-radius:3px;transition:all 0.25s;display:flex;align-items:center;gap:12px;position:relative;overflow:hidden;width:100%;justify-content:center;}
+.daily-btn:hover{background:rgba(251,191,36,0.12);box-shadow:0 0 25px rgba(251,191,36,0.2);}
+.daily-btn:disabled{opacity:0.4;cursor:not-allowed;}
+.daily-btn.loading::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(251,191,36,0.12),transparent);animation:scanLoad 1s linear infinite;}
+.daily-card{border:1px solid rgba(251,191,36,0.3);border-radius:3px;background:rgba(251,191,36,0.03);padding:20px;margin-top:14px;display:none;position:relative;overflow:hidden;}
+.daily-card.visible{display:block;animation:responseIn 0.4s ease;}
+.daily-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),var(--red),transparent);}
+.daily-card-header{font-family:'Orbitron',monospace;font-size:0.62rem;color:var(--gold);letter-spacing:0.25em;margin-bottom:14px;}
+.daily-text{font-size:0.82rem;line-height:1.75;color:#d4e4ff;white-space:pre-wrap;}
+
+/* ── REDO DRILL ── */
+.redo-btn{font-family:'Orbitron',monospace;font-size:0.72rem;font-weight:700;letter-spacing:0.2em;padding:13px 28px;border:1px solid var(--purple2);background:rgba(168,85,247,0.06);color:var(--purple2);cursor:pointer;border-radius:3px;transition:all 0.25s;display:flex;align-items:center;gap:12px;width:100%;justify-content:center;position:relative;overflow:hidden;}
+.redo-btn:hover{background:rgba(168,85,247,0.12);box-shadow:0 0 25px rgba(168,85,247,0.2);}
+.redo-card{border:1px solid rgba(168,85,247,0.3);border-radius:3px;background:rgba(168,85,247,0.03);padding:22px;margin-top:14px;display:none;text-align:center;position:relative;overflow:hidden;}
+.redo-card.visible{display:block;animation:responseIn 0.4s ease;}
+.redo-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--purple2),var(--blue),transparent);}
+.redo-icon{font-size:2.8rem;margin-bottom:10px;animation:iconFloat 2s ease-in-out infinite alternate;}
+@keyframes iconFloat{from{transform:translateY(0);}to{transform:translateY(-5px);}}
+.redo-label{font-family:'Orbitron',monospace;font-size:0.6rem;color:rgba(168,85,247,0.6);letter-spacing:0.3em;margin-bottom:6px;}
+.redo-paper{font-family:'Orbitron',monospace;font-size:1.5rem;font-weight:900;color:#fff;text-shadow:0 0 20px rgba(168,85,247,0.6);margin-bottom:4px;}
+.redo-sub{font-size:0.7rem;color:rgba(212,228,255,0.5);margin-bottom:14px;}
+.redo-type-badge{display:inline-block;padding:4px 12px;border-radius:2px;font-family:'Orbitron',monospace;font-size:0.62rem;margin-bottom:14px;letter-spacing:0.1em;}
+.redo-tip{font-size:0.78rem;color:rgba(168,85,247,0.85);background:rgba(168,85,247,0.08);border:1px solid rgba(168,85,247,0.2);border-radius:3px;padding:10px 14px;line-height:1.6;text-align:left;}
+.redo-warning{font-size:0.65rem;color:var(--red);margin-top:10px;letter-spacing:0.1em;}
+
+/* ══════════════════════════════════
+   BERU CHATBOT
+══════════════════════════════════ */
+.beru-toggle{
+  position:fixed;bottom:24px;right:24px;z-index:5000;
+  width:60px;height:60px;border-radius:50%;
+  background:linear-gradient(135deg,#1a0030,#0a001a);
+  border:2px solid rgba(168,85,247,0.6);
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-size:1.6rem;
+  box-shadow:0 0 25px rgba(168,85,247,0.4),0 4px 20px rgba(0,0,0,0.6);
+  animation:beruPulse 2s ease-in-out infinite;
+  transition:transform 0.2s;
+}
+.beru-toggle:hover{transform:scale(1.1);}
+@keyframes beruPulse{0%,100%{box-shadow:0 0 25px rgba(168,85,247,0.4);}50%{box-shadow:0 0 45px rgba(168,85,247,0.8),0 0 60px rgba(0,207,255,0.2);}}
+.beru-badge{position:absolute;top:-4px;right:-4px;width:18px;height:18px;border-radius:50%;background:var(--red);font-size:0.55rem;font-family:'Orbitron',monospace;display:flex;align-items:center;justify-content:center;color:#fff;display:none;}
+.beru-badge.show{display:flex;}
+
+.beru-window{
+  position:fixed;bottom:96px;right:24px;z-index:4999;
+  width:min(360px,calc(100vw - 48px));
+  height:500px;
+  background:rgba(4,4,15,0.97);
+  border:1px solid rgba(168,85,247,0.4);
+  border-radius:6px;
+  display:flex;flex-direction:column;
+  box-shadow:0 0 40px rgba(168,85,247,0.3),0 8px 40px rgba(0,0,0,0.8);
+  backdrop-filter:blur(20px);
+  transform:translateY(20px) scale(0.95);
+  opacity:0;pointer-events:none;
+  transition:all 0.25s cubic-bezier(0.34,1.56,0.64,1);
+}
+.beru-window.open{transform:translateY(0) scale(1);opacity:1;pointer-events:all;}
+.beru-window::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--purple2),var(--blue),transparent);}
+
+.beru-header{
+  padding:14px 16px;border-bottom:1px solid rgba(168,85,247,0.2);
+  display:flex;align-items:center;gap:12px;flex-shrink:0;
+}
+.beru-avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#1a0030,#2d0050);border:2px solid rgba(168,85,247,0.6);display:flex;align-items:center;justify-content:center;font-size:1.2rem;box-shadow:0 0 12px rgba(168,85,247,0.4);}
+.beru-name{font-family:'Orbitron',monospace;font-size:0.78rem;font-weight:700;color:var(--purple2);}
+.beru-status{font-size:0.58rem;color:rgba(168,85,247,0.5);margin-top:2px;letter-spacing:0.15em;}
+.beru-close{margin-left:auto;background:transparent;border:none;color:rgba(212,228,255,0.3);font-size:1.2rem;cursor:pointer;padding:4px;transition:color 0.2s;}
+.beru-close:hover{color:var(--red);}
+
+.beru-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;}
+.beru-msgs::-webkit-scrollbar{width:2px;}
+.beru-msgs::-webkit-scrollbar-thumb{background:rgba(168,85,247,0.3);}
+
+.beru-msg{max-width:85%;animation:msgIn 0.3s ease;}
+@keyframes msgIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+.beru-msg.beru-side{align-self:flex-start;}
+.beru-msg.user-side{align-self:flex-end;}
+
+.beru-bubble{
+  padding:10px 14px;border-radius:4px;font-size:0.78rem;line-height:1.6;
+  position:relative;
+}
+.beru-side .beru-bubble{
+  background:rgba(168,85,247,0.1);border:1px solid rgba(168,85,247,0.25);
+  color:#d4e4ff;border-bottom-left-radius:0;
+}
+.user-side .beru-bubble{
+  background:rgba(0,207,255,0.08);border:1px solid rgba(0,207,255,0.2);
+  color:#d4e4ff;border-bottom-right-radius:0;text-align:right;
+}
+.beru-sender{font-size:0.55rem;letter-spacing:0.2em;margin-bottom:4px;}
+.beru-side .beru-sender{color:rgba(168,85,247,0.7);}
+.user-side .beru-sender{color:rgba(0,207,255,0.6);text-align:right;}
+
+.beru-typing{align-self:flex-start;}
+.beru-typing .beru-bubble{background:rgba(168,85,247,0.08);border:1px solid rgba(168,85,247,0.2);}
+.typing-dots{display:flex;gap:4px;align-items:center;height:16px;}
+.typing-dots span{width:5px;height:5px;border-radius:50%;background:var(--purple2);animation:typingDot 1.2s ease-in-out infinite;}
+.typing-dots span:nth-child(2){animation-delay:0.2s;}
+.typing-dots span:nth-child(3){animation-delay:0.4s;}
+@keyframes typingDot{0%,60%,100%{transform:translateY(0);opacity:0.4;}30%{transform:translateY(-5px);opacity:1;}}
+
+.beru-input-area{padding:12px 14px;border-top:1px solid rgba(168,85,247,0.15);display:flex;gap:8px;flex-shrink:0;}
+.beru-input{
+  flex:1;background:rgba(168,85,247,0.05);border:1px solid rgba(168,85,247,0.2);
+  border-radius:3px;color:#d4e4ff;font-family:'Share Tech Mono',monospace;font-size:0.75rem;
+  padding:9px 12px;outline:none;transition:border-color 0.2s;
+}
+.beru-input:focus{border-color:rgba(168,85,247,0.5);}
+.beru-input::placeholder{color:rgba(212,228,255,0.2);}
+.beru-send{padding:9px 16px;background:rgba(168,85,247,0.1);border:1px solid rgba(168,85,247,0.3);color:var(--purple2);font-family:'Orbitron',monospace;font-size:0.6rem;cursor:pointer;border-radius:3px;transition:all 0.2s;white-space:nowrap;}
+.beru-send:hover{background:rgba(168,85,247,0.2);box-shadow:0 0 12px rgba(168,85,247,0.3);}
+.beru-send:disabled{opacity:0.4;cursor:not-allowed;}
+
+/* ── NOTIFICATIONS ── */
+.notif-wrap{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:9000;display:flex;flex-direction:column;gap:8px;pointer-events:none;width:min(500px,90vw);}
+.notif{padding:12px 20px;border-radius:3px;font-family:'Orbitron',monospace;font-size:0.7rem;letter-spacing:0.1em;text-align:center;backdrop-filter:blur(20px);animation:notifIn 0.3s ease,notifOut 0.4s ease 2.8s forwards;border:1px solid;pointer-events:none;}
+.notif-blue{background:rgba(4,4,15,0.95);border-color:var(--blue);color:var(--blue);}
+.notif-gold{background:rgba(4,4,15,0.95);border-color:var(--gold);color:var(--gold);}
+.notif-red{background:rgba(4,4,15,0.95);border-color:var(--red);color:var(--red);}
+.notif-green{background:rgba(4,4,15,0.95);border-color:var(--green);color:var(--green);}
+.notif-purple{background:rgba(4,4,15,0.95);border-color:var(--purple2);color:var(--purple2);}
+@keyframes notifIn{from{opacity:0;transform:translateY(-16px);}to{opacity:1;transform:translateY(0);}}
+@keyframes notifOut{from{opacity:1;}to{opacity:0;transform:translateY(-10px);}}
+
+/* ── LEVEL UP ── */
+.lu-overlay{position:fixed;inset:0;z-index:8000;background:rgba(0,0,0,0);display:flex;align-items:center;justify-content:center;pointer-events:none;transition:background 0.4s,backdrop-filter 0.4s;}
+.lu-overlay.on{background:rgba(0,0,0,0.82);backdrop-filter:blur(6px);pointer-events:all;}
+.lu-box{text-align:center;opacity:0;transform:scale(0.7) translateY(20px);transition:all 0.5s cubic-bezier(0.34,1.56,0.64,1);}
+.lu-overlay.on .lu-box{opacity:1;transform:scale(1) translateY(0);}
+.lu-text{font-family:'Orbitron',monospace;font-weight:900;font-size:clamp(2rem,10vw,5rem);color:var(--gold);animation:luGlow 0.8s ease-in-out infinite alternate;}
+@keyframes luGlow{from{text-shadow:0 0 40px rgba(251,191,36,0.8);}to{text-shadow:0 0 80px rgba(251,191,36,1),0 0 150px rgba(251,191,36,0.7),0 0 200px rgba(106,0,255,0.5);}}
+.lu-jp{font-family:'Noto Sans JP',sans-serif;font-size:0.9rem;letter-spacing:0.5em;color:var(--blue);margin:8px 0;}
+.lu-detail{font-size:1rem;color:#fff;margin:20px 0;}
+.lu-btn{padding:12px 48px;background:transparent;border:1px solid var(--gold);color:var(--gold);font-family:'Orbitron',monospace;font-size:0.72rem;letter-spacing:0.2em;cursor:pointer;transition:all 0.2s;}
+.lu-btn:hover{background:rgba(251,191,36,0.1);}
+
+.sys-footer{text-align:center;padding:20px 16px;font-size:0.56rem;letter-spacing:0.4em;color:rgba(212,228,255,0.12);position:relative;z-index:10;border-top:1px solid rgba(0,207,255,0.06);}
+
+@media(max-width:600px){
+  .player-grid{grid-template-columns:auto 1fr;}.rank-display{display:none;}
+  .raid-summary{grid-template-columns:1fr 1fr;}
+  .beru-window{width:calc(100vw - 24px);right:12px;bottom:88px;}
+  .beru-toggle{right:16px;bottom:16px;}
+}
+</style>
+</head>
+<body>
+<div class="bg-layer"></div>
+<div class="grid-bg"></div>
+<div id="particles"></div>
+<div class="notif-wrap" id="notifWrap"></div>
+
+<!-- LEVEL UP -->
+<div class="lu-overlay" id="luOverlay">
+  <div class="lu-box">
+    <div class="lu-text">RANK UP!</div>
+    <div class="lu-jp">ランクアップ</div>
+    <div class="lu-detail" id="luDetail"></div>
+    <button class="lu-btn" onclick="closeLU()">[ ACCEPT ]</button>
+  </div>
+</div>
+
+<!-- BERU CHATBOT -->
+<button class="beru-toggle" onclick="toggleBeru()" title="Talk to Beru">🐜</button>
+<div class="beru-window" id="beruWindow">
+  <div class="beru-header">
+    <div class="beru-avatar">🐜</div>
+    <div>
+      <div class="beru-name">BERU — SHADOW ANT KING</div>
+      <div class="beru-status">● SHADOW SOLDIER · ALWAYS WATCHING</div>
+    </div>
+    <button class="beru-close" onclick="toggleBeru()">✕</button>
+  </div>
+  <div class="beru-msgs" id="beruMsgs"></div>
+  <div class="beru-input-area">
+    <input class="beru-input" id="beruInput" placeholder="Talk to Beru..." onkeydown="if(event.key==='Enter')sendBeru()">
+    <button class="beru-send" id="beruSendBtn" onclick="sendBeru()">SEND</button>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="sys-header">
+  <div class="jp-sub">システム v4.0 — ウェララトネ — 最終突撃</div>
+  <div class="sys-title"><span class="glitch" data-text="◆ THE SYSTEM ◆">◆ THE SYSTEM ◆</span></div>
+  <div class="sys-tagline">// GATE: MORATUWA ENGINEERING — FINAL ASSAULT — TOP 500 //</div>
+  <div class="countdown-bar wrap" style="margin-top:16px;">
+    <div>
+      <div class="cd-label">⚠ GATE CLOSES IN</div>
+      <div class="cd-target">DEADLINE: JULY 30, 2026 — MORATUWA ENGINEERING FACULTY</div>
+    </div>
+    <div class="cd-timer" id="cdTimer">--D --H --M --S</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<!-- PLAYER CARD -->
+<div class="panel" style="margin-top:18px;">
+  <div class="panel-body">
+    <div class="player-grid">
+      <div class="avatar-wrap">⚔️<div class="avatar-rank-tag">HUNTER</div></div>
+      <div class="player-info">
+        <div class="name">WELARATNE</div>
+        <div class="subtitle">ID: 1000259887 — FINAL ATTEMPT TIER</div>
+        <div class="status-pills">
+          <span class="pill pill-gold">🏝 RANK: <span id="currentRankDisplay">6,500</span></span>
+          <span class="pill pill-red">🎯 TARGET: TOP 500</span>
+          <span class="pill pill-blue">◈ MANA: 90% ▲</span>
+          <span class="pill pill-purple">FINAL ATTEMPT</span>
+          <span class="pill pill-red">⚠ LIFE COOKED 80%</span>
+        </div>
+      </div>
+      <div class="rank-display">
+        <div class="rank-label">ISLAND RANK</div>
+        <div class="rank-now" id="rankNow">#6,500</div>
+        <div class="rank-gap-text">GAP TO GATE:</div>
+        <div class="rank-target-text" id="rankGap">6,000 RANKS</div>
+      </div>
+    </div>
+    <div class="rank-progress">
+      <div class="rp-labels"><span>10,000 (START)</span><span>▶ CURRENT POSITION</span><span>TOP 500 (GATE)</span></div>
+      <div class="rp-track"><div class="rp-fill" id="rankBar" style="width:0%"></div></div>
+      <div class="rp-milestone"><span>10K</span><span>8K</span><span>6K</span><span>4K</span><span>2K</span><span>500</span></div>
+    </div>
+    <div class="mana-section">
+      <div class="mana-label"><span>◈ FOCUS / MANA</span><span>90% — HIGH VELOCITY</span></div>
+      <div class="mana-track"><div class="mana-fill" style="width:90%"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PROOF LOG -->
+<div class="panel green-panel">
+  <div class="panel-body">
+    <div class="sec-title green-title">◈ MISSION PROOF LOG <span class="accent">STRICT VERIFICATION — RANK HARD TO GAIN</span></div>
+    <div class="proof-form">
+      <textarea class="proof-textarea" id="proofText" placeholder="Describe EXACTLY what you did. Vague answers get 0 rank. E.g: '2019 Chem MCQ — 44/50. Struggled Q23 precipitate colour, got organic chain Q38 wrong.'"></textarea>
+      <div class="proof-meta">
+        <select class="proof-subject-sel" id="proofSubject">
+          <option value="chem">🧪 Chemistry</option>
+          <option value="maths">📐 Combined Maths</option>
+          <option value="phys">⚡ Physics</option>
+          <option value="general">⚔️ General</option>
+        </select>
+        <label class="proof-img-label" for="proofImgInput">📎 Attach proof</label>
+        <input type="file" id="proofImgInput" accept="image/*">
+      </div>
+      <img class="img-preview" id="imgPreview" alt="proof">
+      <button class="proof-submit" id="proofSubmitBtn" onclick="submitProof()">▶ SUBMIT EVIDENCE</button>
+    </div>
+    <div class="sys-response" id="sysResponse">
+      <div class="sys-response-header">SYSTEM VERDICT</div>
+      <div class="sys-response-text" id="sysResponseText"></div>
+      <div class="sys-rank-change" id="sysRankChange"></div>
+    </div>
+    <div style="margin-top:20px;">
+      <div class="sec-title green-title" style="font-size:0.62rem;">LOG HISTORY <span class="accent" id="logCount">0 ENTRIES</span></div>
+      <div class="proof-log" id="proofLog"><div class="no-log">NO EVIDENCE LOGGED YET</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- DAILY ASSIGNMENT -->
+<div class="panel gold-panel">
+  <div class="panel-body">
+    <div class="sec-title gold-title">◈ TODAY'S BALANCED ASSIGNMENT <span class="accent">AI ANALYSIS</span></div>
+    <p style="font-size:0.72rem;color:rgba(212,228,255,0.45);margin-bottom:14px;line-height:1.6;">System scans your weakest subject and assigns the most critical paper. No skipping. No excuses.</p>
+    <button class="daily-btn" id="dailyBtn" onclick="getDailyAssignment()">🎲 GENERATE TODAY'S ASSIGNMENT</button>
+    <div class="daily-card" id="dailyCard">
+      <div class="daily-card-header">◆ SYSTEM ASSIGNMENT — <span id="dailyDateLabel"></span></div>
+      <div class="daily-text" id="dailyText"></div>
+    </div>
+  </div>
+</div>
+
+<!-- REDO DRILL -->
+<div class="panel purple-panel">
+  <div class="panel-body">
+    <div class="sec-title purple-title">◈ REDO DRILL — RANDOM REVISION ROLL</div>
+    <p style="font-size:0.72rem;color:rgba(212,228,255,0.45);margin-bottom:14px;line-height:1.6;">Picks a random cleared paper. Redo it cold — no notes, no textbook. Retention must be proven.</p>
+    <button class="redo-btn" id="redoBtn" onclick="getRedoDrill()">🔀 ROLL RANDOM REDO DRILL</button>
+    <div class="redo-card" id="redoCard">
+      <div class="redo-icon" id="redoIcon">📄</div>
+      <div class="redo-label">REDO DRILL ASSIGNED</div>
+      <div class="redo-paper" id="redoPaper">—</div>
+      <div class="redo-sub" id="redoSub">—</div>
+      <div class="redo-type-badge" id="redoTypeBadge">—</div>
+      <div class="redo-tip" id="redoTip">—</div>
+      <div class="redo-warning">⚠ NO NOTES · NO TEXTBOOK · COLD ATTEMPT ONLY</div>
+    </div>
+  </div>
+</div>
+
+<!-- PAST PAPER RAID SYSTEM -->
+<div class="panel">
+  <div class="panel-body" style="padding-bottom:0;">
+    <div class="sec-title">◈ PAST PAPER RAID SYSTEM <span class="accent">2020 → BACKWARDS · ALL COMPONENTS REQUIRED</span></div>
+    <div class="raid-summary">
+      <div class="rs-card"><div class="rs-num" id="rsYears">0</div><div class="rs-label">YEARS COMPLETE</div></div>
+      <div class="rs-card"><div class="rs-num" id="rsItems">0</div><div class="rs-label">ITEMS CLEARED</div></div>
+      <div class="rs-card"><div class="rs-num" id="rsTotalItems">0</div><div class="rs-label">TOTAL ITEMS</div></div>
+      <div class="rs-card"><div class="rs-num" id="rsDays">--</div><div class="rs-label">DAYS LEFT</div></div>
+    </div>
+  </div>
+  <div class="raid-tabs">
+    <button class="raid-tab chem active" onclick="switchTab('chem')">🧪 CHEMISTRY</button>
+    <button class="raid-tab maths" onclick="switchTab('maths')">📐 COMB. MATHS</button>
+    <button class="raid-tab phys" onclick="switchTab('phys')">⚡ PHYSICS</button>
+  </div>
+  <div class="raid-content active" id="tab-chem"></div>
+  <div class="raid-content" id="tab-maths"></div>
+  <div class="raid-content" id="tab-phys"></div>
+</div>
+
+</div>
+<footer class="sys-footer">// SYSTEM v4.0 · HUNTER: WELARATNE · GATE: MORATUWA ENGINEERING · DEADLINE: JULY 30 //</footer>
+
+<script>
+// ══════════════════════════════════════════
+//  CONSTANTS
+// ══════════════════════════════════════════
+const YEARS = [2020,2019,2018,2017,2016,2015,2014,2013,2012,2011,2010,2009,2008,2007,2006,2005,2004,2003,2002,2001,2000];
+const SUBJECTS = ['chem','maths','phys'];
+const SUBJ_NAMES = {chem:'Chemistry',maths:'Combined Maths',phys:'Physics'};
+const SUBJ_ICONS = {chem:'🧪',maths:'📐',phys:'⚡'};
+
+const PAPER_SUBS = {
+  chem:[
+    {key:'mcq',label:'MCQ',desc:'50 Multiple Choice Questions',typeCls:'sub-type-mcq'},
+    {key:'essay',label:'Essay',desc:'Structured Essay Questions',typeCls:'sub-type-essay'},
+    {key:'structured',label:'Structured Essay',desc:'Part A + Part B — Full Written Answers',typeCls:'sub-type-structured'},
+  ],
+  phys:[
+    {key:'mcq',label:'MCQ',desc:'50 Multiple Choice Questions',typeCls:'sub-type-mcq'},
+    {key:'essay',label:'Essay',desc:'Structured Essay Questions',typeCls:'sub-type-essay'},
+    {key:'structured',label:'Structured Essay',desc:'Part A + Part B — Full Written Answers',typeCls:'sub-type-structured'},
+  ],
+  maths:[
+    {key:'pure',label:'Pure Maths',desc:'Algebra · Calculus · Complex Numbers · Integration',typeCls:'sub-type-pure'},
+    {key:'applied',label:'Applied Maths',desc:'Mechanics · Statics · Vectors · Statistics',typeCls:'sub-type-applied'},
+  ]
+};
+
+const REDO_TIPS = {
+  chem:{
+    mcq:['Focus on precipitate colours — write the table from memory first.','Work through elimination — cross out impossible options.','Don\'t second-guess your first instinct on organic identification.'],
+    essay:['State your theory before your application. No theory = no marks.','For equilibrium, always state Le Chatelier\'s principle explicitly.','Draw the electron dot structure before explaining bonding.'],
+    structured:['Time box — max 12 min per question. Move on if stuck.','Show ALL working. Half marks are real marks.','Re-read the question after answering — you may have drifted off topic.'],
+  },
+  phys:{
+    mcq:['Draw a quick sketch for any mechanics or wave question.','Unit conversions — check them. This is where marks die silently.','For circuits, redraw in your standard form before calculating.'],
+    essay:['State the formula, define each symbol, THEN substitute.','For optics and waves — draw the ray diagram first.','Double-check significant figures in your final answer.'],
+    structured:['Free body diagram first for ANY force/motion question.','Energy conservation approach is always faster than kinematics.','Check direction signs — a wrong sign fails the whole calculation.'],
+  },
+  maths:{
+    pure:['Write the formula before substituting. Always.','For integration, check your constant of integration.','Verify complex number answers in both Cartesian and polar form.'],
+    applied:['Draw and label the force diagram before any calculation.','For projectile motion — split horizontal and vertical immediately.','Check if the system is in static equilibrium before assuming it.'],
+  }
+};
+
+const DEADLINE = new Date('2026-07-30T23:59:00');
+const START_RANK = 10000;
+const TARGET_RANK = 500;
+
+// ══════════════════════════════════════════
+//  STATE
+// ══════════════════════════════════════════
+let state = {done:{}, proofLog:[], currentRank:6500, dailyAssignment:null, dailyDate:'', beruHistory:[]};
+
+function loadState(){
+  try{const s=localStorage.getItem('welaratne_v4');if(s)state=JSON.parse(s);}catch(e){}
+  if(!state.done) state.done={};
+  if(!state.proofLog) state.proofLog=[];
+  if(!state.currentRank) state.currentRank=6500;
+  if(!state.beruHistory) state.beruHistory=[];
+  // Pre-mark 2021 chem MCQ from last raid
+  if(!state.done['chem_2021_mcq']) state.done['chem_2021_mcq']=true;
+}
+function saveState(){localStorage.setItem('welaratne_v4',JSON.stringify(state));}
+
+// ══════════════════════════════════════════
+//  COUNTDOWN
+// ══════════════════════════════════════════
+function updateCountdown(){
+  const now=new Date(); let diff=DEADLINE-now;
+  if(diff<0){document.getElementById('cdTimer').textContent='⚠ GATE CLOSED';return;}
+  const d=Math.floor(diff/86400000); diff%=86400000;
+  const h=Math.floor(diff/3600000); diff%=3600000;
+  const m=Math.floor(diff/60000);
+  const s=Math.floor((diff%60000)/1000);
+  document.getElementById('cdTimer').textContent=`${String(d).padStart(2,'0')}D ${String(h).padStart(2,'0')}H ${String(m).padStart(2,'0')}M ${String(s).padStart(2,'0')}S`;
+  document.getElementById('rsDays').textContent=d;
+}
+
+// ══════════════════════════════════════════
+//  RANK
+// ══════════════════════════════════════════
+function updateRankDisplay(){
+  const rank=Math.max(TARGET_RANK,state.currentRank);
+  document.getElementById('rankNow').textContent='#'+rank.toLocaleString();
+  document.getElementById('currentRankDisplay').textContent=rank.toLocaleString();
+  document.getElementById('rankGap').textContent=Math.max(0,rank-TARGET_RANK).toLocaleString()+' RANKS';
+  const pct=Math.min(100,Math.max(0,((START_RANK-rank)/(START_RANK-TARGET_RANK))*100));
+  document.getElementById('rankBar').style.width=pct.toFixed(2)+'%';
+}
+
+// ══════════════════════════════════════════
+//  PAPER RENDER
+// ══════════════════════════════════════════
+function getSubItems(subj){return PAPER_SUBS[subj]||[];}
+
+function isYearComplete(subj,year){
+  return getSubItems(subj).every(sub=>!!state.done[`${subj}_${year}_${sub.key}`]);
+}
+
+function yearItemsDone(subj,year){
+  return getSubItems(subj).filter(sub=>!!state.done[`${subj}_${year}_${sub.key}`]).length;
+}
+
+function findActiveYear(subj){
+  for(let y of YEARS){
+    if(!isYearComplete(subj,y)) return y;
+  }
+  return null;
+}
+
+function renderSubject(subj){
+  const container=document.getElementById('tab-'+subj);
+  const activeYear=findActiveYear(subj);
+  const subs=getSubItems(subj);
+  const progCls=`year-prog-${subj}`;
+
+  let html='';
+  YEARS.forEach((year,idx)=>{
+    const done=isYearComplete(subj,year);
+    const isActive=year===activeYear;
+    const itemsDone=yearItemsDone(subj,year);
+    const totalItems=subs.length;
+    const pct=totalItems>0?(itemsDone/totalItems)*100:0;
+
+    // Lock years beyond active
+    const activeIdx=activeYear?YEARS.indexOf(activeYear):YEARS.length;
+    const locked=!done&&!isActive&&idx>activeIdx;
+
+    const blockCls=['paper-year-block',done?'completed':'',isActive?'active-year':'',locked?'':'','open'].filter(Boolean).join(' ');
+    const badgeHtml=done
+      ?`<span class="year-badge year-badge-done">FULL CLEAR</span>`
+      :isActive
+        ?`<span class="year-badge year-badge-active">▶ IN PROGRESS</span>`
+        :locked
+          ?`<span class="year-badge year-badge-locked">🔒</span>`
+          :`<span class="year-badge year-badge-locked">PENDING</span>`;
+
+    const subItemsHtml=subs.map(sub=>{
+      const key=`${subj}_${year}_${sub.key}`;
+      const subDone=!!state.done[key];
+      return `<div class="sub-item${subDone?' sub-done':''}" onclick="toggleSub('${subj}',${year},'${sub.key}')">
+        <div class="sub-checkbox">${subDone?'✓':''}</div>
+        <div class="sub-info">
+          <div class="sub-name">${sub.label}</div>
+          <div class="sub-desc">${sub.desc}</div>
+        </div>
+        <span class="sub-type ${sub.typeCls}">${sub.label.toUpperCase()}</span>
+      </div>`;
+    }).join('');
+
+    html+=`
+      <div class="${blockCls}" id="block-${subj}-${year}">
+        <div class="paper-year-header" onclick="toggleAccordion('${subj}',${year})">
+          <div class="year-label">${SUBJ_ICONS[subj]} ${year} A/L ${SUBJ_NAMES[subj]}</div>
+          <div class="year-progress">
+            <div class="year-prog-bar"><div class="year-prog-fill ${progCls}" style="width:${pct}%"></div></div>
+            <span class="year-prog-label">${itemsDone}/${totalItems}</span>
+          </div>
+          ${badgeHtml}
+          <span class="year-chevron">▼</span>
+        </div>
+        <div class="paper-sub-list">${subItemsHtml}</div>
+      </div>`;
+  });
+
+  container.innerHTML=html;
+  updateSummary();
+}
+
+function toggleAccordion(subj,year){
+  const block=document.getElementById(`block-${subj}-${year}`);
+  block.classList.toggle('open');
+}
+
+function toggleSub(subj,year,subKey){
+  const key=`${subj}_${year}_${subKey}`;
+  if(state.done[key]){
+    delete state.done[key];
+    notify(`UNDONE: ${year} ${SUBJ_NAMES[subj]} ${subKey.toUpperCase()}`,'notif-red');
+  } else {
+    state.done[key]=true;
+    notify(`CLEARED: ${year} ${SUBJ_NAMES[subj]} ${subKey.toUpperCase()}`,'notif-green');
+    if(isYearComplete(subj,year)){
+      setTimeout(()=>notify(`⚔ ${year} ${SUBJ_NAMES[subj]} — FULL YEAR CLEARED!`,'notif-gold'),400);
+    }
+  }
+  saveState();
+  renderSubject(subj);
+  updateRankDisplay();
+}
+
+function updateSummary(){
+  let totalItems=0,clearedItems=0,clearedYears=0;
+  SUBJECTS.forEach(s=>{
+    const subs=getSubItems(s);
+    YEARS.forEach(y=>{
+      totalItems+=subs.length;
+      clearedItems+=yearItemsDone(s,y);
+      if(isYearComplete(s,y)) clearedYears++;
+    });
+  });
+  document.getElementById('rsYears').textContent=clearedYears;
+  document.getElementById('rsItems').textContent=clearedItems;
+  document.getElementById('rsTotalItems').textContent=totalItems;
+}
+
+function switchTab(tab){
+  document.querySelectorAll('.raid-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.raid-content').forEach(c=>c.classList.remove('active'));
+  document.querySelector(`.raid-tab.${tab}`).classList.add('active');
+  document.getElementById('tab-'+tab).classList.add('active');
+}
+
+// ══════════════════════════════════════════
+//  IMAGE PREVIEW
+// ══════════════════════════════════════════
+document.getElementById('proofImgInput').addEventListener('change',function(){
+  const file=this.files[0]; if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{const img=document.getElementById('imgPreview');img.src=e.target.result;img.style.display='block';};
+  reader.readAsDataURL(file);
+});
+
+// ══════════════════════════════════════════
+//  PROOF SUBMIT
+// ══════════════════════════════════════════
+async function submitProof(){
+  const text=document.getElementById('proofText').value.trim();
+  if(!text){notify('TYPE WHAT YOU DID FIRST','notif-red');return;}
+
+  const subj=document.getElementById('proofSubject').value;
+  const imgEl=document.getElementById('imgPreview');
+  const hasImg=imgEl.style.display!=='none'&&imgEl.src&&imgEl.src.startsWith('data:');
+
+  const btn=document.getElementById('proofSubmitBtn');
+  btn.disabled=true;btn.classList.add('loading');btn.textContent='▶ SYSTEM SCANNING...';
+
+  const cleared=[];
+  SUBJECTS.forEach(s=>YEARS.forEach(y=>{if(isYearComplete(s,y))cleared.push(`${y} ${SUBJ_NAMES[s]}`);}));
+  const days=Math.max(0,Math.floor((DEADLINE-new Date())/86400000));
+
+  const systemPrompt=`You are THE SYSTEM from Solo Leveling — a cold, brutal, uncompromising evaluation system overseeing HUNTER WELARATNE.
+
+Context:
+- Island rank: ${state.currentRank} (needs TOP 500 to enter Moratuwa Engineering Faculty, Sri Lanka)
+- Days to deadline: ${days} (July 30)
+- Papers fully cleared: ${cleared.join(', ')||'None yet'}
+- Each proof is worth VERY LITTLE rank — they must work extremely hard to climb
+
+Your evaluation rules:
+- If the proof is VAGUE or lacks specifics: give 0 rank, be harshly critical. Call them out directly.
+- If the proof is PARTIAL or weak effort: give 5-15 rank, be rude and demanding about what's missing
+- If the proof is SOLID with specifics (scores, question numbers, topics): give 20-40 rank, acknowledge but push harder
+- If the proof is EXCEPTIONAL with deep analysis: give 40-60 rank max, brief praise then demand more
+- NEVER give more than 60 rank per submission. The grind is REAL.
+- Be RUDE when they underperform. You don't coddle hunters.
+- Be intense always. Push their limits every single response.
+- End every response with what they MUST do next.
+- Format: [VERDICT LINE] then evaluation then [NEXT DIRECTIVE]
+- Under 120 words. No markdown symbols.
+
+Rank granted MUST be stated as: RANK_GRANT:XX (e.g. RANK_GRANT:25)`;
+
+  const userMsg=`Hunter WELARATNE submits proof. Subject: ${SUBJ_NAMES[subj]||subj}.\nEvidence: "${text}"${hasImg?' [PROOF IMAGE INCLUDED]':''}`;
+
+  try{
+    const messages=[{role:'user',content:hasImg
+      ?[{type:'image',source:{type:'base64',media_type:imgEl.src.split(';')[0].split(':')[1],data:imgEl.src.split(',')[1]}},{type:'text',text:userMsg}]
+      :userMsg}];
+
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,system:systemPrompt,messages})
+    });
+    const data=await res.json();
+    let reply=data.content.map(c=>c.text||'').join('').trim();
+
+    // Extract rank grant
+    const rankMatch=reply.match(/RANK_GRANT:(\d+)/);
+    const rankGrant=rankMatch?Math.min(60,parseInt(rankMatch[1])):0;
+    reply=reply.replace(/RANK_GRANT:\d+/g,'').trim();
+
+    const rankBefore=state.currentRank;
+    state.currentRank=Math.max(TARGET_RANK,state.currentRank-rankGrant);
+
+    const respBox=document.getElementById('sysResponse');
+    document.getElementById('sysResponseText').textContent=reply;
+
+    if(rankGrant===0){
+      document.getElementById('sysRankChange').innerHTML=`<span class="rank-none">◆ RANK UNCHANGED — INSUFFICIENT EVIDENCE</span>`;
+    } else {
+      document.getElementById('sysRankChange').innerHTML=`<span class="rank-up">◆ RANK: #${rankBefore.toLocaleString()} → #${state.currentRank.toLocaleString()} [▲ ${rankGrant} POSITIONS]</span>`;
+    }
+    respBox.classList.remove('visible');
+    void respBox.offsetWidth;
+    respBox.classList.add('visible');
+
+    state.proofLog.unshift({id:Date.now(),subj,text,img:hasImg?imgEl.src:null,response:reply,rankBefore,rankAfter:state.currentRank,rankGrant,ts:new Date().toLocaleString()});
+    saveState();
+    renderProofLog();
+    updateRankDisplay();
+    notify(rankGrant>0?`EVIDENCE ACCEPTED +${rankGrant} RANK`:'EVIDENCE REJECTED — 0 RANK', rankGrant>0?'notif-green':'notif-red');
+
+    document.getElementById('proofText').value='';
+    imgEl.style.display='none';imgEl.src='';
+    document.getElementById('proofImgInput').value='';
+  }catch(err){
+    document.getElementById('sysResponseText').textContent='SYSTEM ERROR. RECONNECT AND TRY AGAIN.';
+    document.getElementById('sysResponse').classList.add('visible');
+  }
+
+  btn.disabled=false;btn.classList.remove('loading');btn.textContent='▶ SUBMIT EVIDENCE';
+}
+
+function renderProofLog(){
+  const log=document.getElementById('proofLog');
+  const entries=state.proofLog||[];
+  document.getElementById('logCount').textContent=entries.length+' ENTRIES';
+  if(!entries.length){log.innerHTML='<div class="no-log">NO EVIDENCE LOGGED YET</div>';return;}
+  log.innerHTML=entries.map(e=>`
+    <div class="log-entry ${e.subj}">
+      <div class="log-meta">
+        <span>${SUBJ_ICONS[e.subj]||'⚔️'} ${SUBJ_NAMES[e.subj]||e.subj.toUpperCase()}</span>
+        <span>${e.rankGrant>0?`▲ +${e.rankGrant} RANK`:'0 RANK'}</span>
+        <span>${e.ts}</span>
+      </div>
+      <div class="log-proof-text">${escHtml(e.text)}</div>
+      ${e.img?`<img class="log-proof-img" src="${e.img}" alt="proof">`:''}
+      <div class="log-response">▶ SYSTEM: ${escHtml(e.response)}</div>
+    </div>`).join('');
+}
+function escHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+// ══════════════════════════════════════════
+//  DAILY ASSIGNMENT
+// ══════════════════════════════════════════
+async function getDailyAssignment(){
+  const btn=document.getElementById('dailyBtn');
+  btn.disabled=true;btn.classList.add('loading');btn.textContent='🎲 SYSTEM CALCULATING...';
+
+  const progress={};
+  SUBJECTS.forEach(s=>{
+    const subs=getSubItems(s);
+    let done=0,total=0;
+    YEARS.forEach(y=>{total+=subs.length;done+=yearItemsDone(s,y);});
+    progress[s]={done,total,pct:total>0?Math.round((done/total)*100):0,next:findActiveYear(s)};
+  });
+
+  const days=Math.max(0,Math.floor((DEADLINE-new Date())/86400000));
+  const today=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+
+  const prompt=`You are THE SYSTEM from Solo Leveling. Assign today's most critical study task for HUNTER WELARATNE.
+
+Progress:
+- Chemistry: ${progress.chem.done}/${progress.chem.total} items (${progress.chem.pct}%). Next: ${progress.chem.next||'COMPLETE'}
+- Combined Maths: ${progress.maths.done}/${progress.maths.total} items (${progress.maths.pct}%). Next: ${progress.maths.next||'COMPLETE'}
+- Physics: ${progress.phys.done}/${progress.phys.total} items (${progress.phys.pct}%). Next: ${progress.phys.next||'COMPLETE'}
+- Current rank: ${state.currentRank}. Target: 500. Days left: ${days}.
+- Today: ${today}
+
+Rules:
+- Pick the weakest subject. If tied, pick Combined Maths (hardest subject = priority).
+- Be specific about WHICH component (MCQ/Essay/Structured or Pure/Applied)
+- Include a time target and non-negotiable standard
+- Include a warning about the deadline
+- Be harsh. Push limits. This is a COMMAND, not a suggestion.
+- Under 100 words. No markdown symbols. Raw text with line breaks.`;
+
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,messages:[{role:'user',content:prompt}]})
+    });
+    const data=await res.json();
+    const reply=data.content.map(c=>c.text||'').join('').trim();
+    state.dailyAssignment=reply;state.dailyDate=today;saveState();
+    document.getElementById('dailyText').textContent=reply;
+    document.getElementById('dailyDateLabel').textContent=today.toUpperCase();
+    document.getElementById('dailyCard').classList.add('visible');
+    notify('ASSIGNMENT ISSUED','notif-gold');
+  }catch(err){
+    document.getElementById('dailyText').textContent='SYSTEM ERROR. Try again.';
+    document.getElementById('dailyCard').classList.add('visible');
+  }
+
+  btn.disabled=false;btn.classList.remove('loading');btn.textContent='🎲 REGENERATE ASSIGNMENT';
+}
+
+// ══════════════════════════════════════════
+//  REDO DRILL
+// ══════════════════════════════════════════
+function getRedoDrill(){
+  // Build pool of all completed sub-items
+  const pool=[];
+  SUBJECTS.forEach(s=>{
+    getSubItems(s).forEach(sub=>{
+      YEARS.forEach(y=>{
+        if(state.done[`${s}_${y}_${sub.key}`]) pool.push({subj:s,year:y,sub});
+      });
+    });
+  });
+
+  if(!pool.length){notify('NO CLEARED ITEMS YET','notif-red');return;}
+
+  const pick=pool[Math.floor(Math.random()*pool.length)];
+  const tipArr=(REDO_TIPS[pick.subj]||{})[pick.sub.key]||['Focus on accuracy. No notes.'];
+  const tip=tipArr[Math.floor(Math.random()*tipArr.length)];
+
+  document.getElementById('redoIcon').textContent=SUBJ_ICONS[pick.subj];
+  document.getElementById('redoPaper').textContent=`${pick.year} A/L`;
+  document.getElementById('redoSub').textContent=SUBJ_NAMES[pick.subj];
+  document.getElementById('redoTypeBadge').textContent=pick.sub.label.toUpperCase();
+  document.getElementById('redoTypeBadge').className=`redo-type-badge ${pick.sub.typeCls}`;
+  document.getElementById('redoTip').textContent='⚡ FOCUS: '+tip;
+
+  const card=document.getElementById('redoCard');
+  card.classList.remove('visible');
+  setTimeout(()=>card.classList.add('visible'),50);
+  notify(`REDO DRILL: ${pick.year} ${SUBJ_NAMES[pick.subj]} — ${pick.sub.label.toUpperCase()}`,'notif-purple');
+}
+
+// ══════════════════════════════════════════
+//  BERU CHATBOT
+// ══════════════════════════════════════════
+let beruOpen=false;
+let beruTyping=false;
+
+function toggleBeru(){
+  beruOpen=!beruOpen;
+  document.getElementById('beruWindow').classList.toggle('open',beruOpen);
+  if(beruOpen&&state.beruHistory.length===0) sendBeruGreeting();
+}
+
+function sendBeruGreeting(){
+  const days=Math.max(0,Math.floor((DEADLINE-new Date())/86400000));
+  addBeruMsg(`...Master WELARATNE. You finally open the channel.\n\nRank ${state.currentRank}. ${days} days left. Target 500.\n\nI have watched your progress. I am... not impressed yet. But I am still here. Every shadow soldier exists to push their master beyond what they think is possible.\n\nSpeak. What do you need from me?`,'beru');
+}
+
+function addBeruMsg(text,side){
+  const msgs=document.getElementById('beruMsgs');
+  const div=document.createElement('div');
+  div.className=`beru-msg ${side}-side`;
+  const sender=side==='beru'?'BERU — SHADOW ANT KING':'HUNTER WELARATNE';
+  div.innerHTML=`<div class="beru-sender">${sender}</div><div class="beru-bubble">${escHtml(text).replace(/\n/g,'<br>')}</div>`;
+  msgs.appendChild(div);
+  msgs.scrollTop=msgs.scrollHeight;
+  // Save to history (text only)
+  state.beruHistory.push({side,text,ts:Date.now()});
+  if(state.beruHistory.length>40) state.beruHistory=state.beruHistory.slice(-40);
+  saveState();
+}
+
+function showTypingIndicator(){
+  const msgs=document.getElementById('beruMsgs');
+  const div=document.createElement('div');
+  div.className='beru-msg beru-side'; div.id='beruTypingIndicator';
+  div.innerHTML=`<div class="beru-sender">BERU</div><div class="beru-bubble"><div class="typing-dots"><span></span><span></span><span></span></div></div>`;
+  msgs.appendChild(div); msgs.scrollTop=msgs.scrollHeight;
+}
+function removeTypingIndicator(){
+  const el=document.getElementById('beruTypingIndicator');
+  if(el)el.remove();
+}
+
+async function sendBeru(){
+  if(beruTyping)return;
+  const input=document.getElementById('beruInput');
+  const text=input.value.trim();
+  if(!text)return;
+
+  addBeruMsg(text,'user');
+  input.value='';
+
+  beruTyping=true;
+  document.getElementById('beruSendBtn').disabled=true;
+  showTypingIndicator();
+
+  const days=Math.max(0,Math.floor((DEADLINE-new Date())/86400000));
+  const cleared=[];
+  SUBJECTS.forEach(s=>YEARS.forEach(y=>{if(isYearComplete(s,y))cleared.push(`${y} ${SUBJ_NAMES[s]}`);}));
+
+  const totalItems=SUBJECTS.reduce((a,s)=>a+getSubItems(s).length*YEARS.length,0);
+  const clearedItems=SUBJECTS.reduce((a,s)=>a+YEARS.reduce((b,y)=>b+yearItemsDone(s,y),0),0);
+
+  const systemPrompt=`You are BERU, the Shadow Ant King from Solo Leveling. You serve Master WELARATNE faithfully but with brutal honesty.
+
+Master's situation:
+- Fighting to reach Moratuwa Engineering University (need Top 500 island rank)
+- Current rank: ${state.currentRank} / Target: 500
+- Days remaining: ${days} (Deadline July 30, 2026)
+- Study items cleared: ${clearedItems}/${totalItems}
+- Papers fully done: ${cleared.join(', ')||'None yet'}
+- Proof submissions logged: ${state.proofLog.length}
+
+Your character as Beru:
+- Fiercely loyal — you WANT master to succeed, deeply
+- Brutally honest — you do NOT sugarcoat or coddle
+- If master is lazy or complaining: be harsh, call them out, no mercy
+- If master is working hard: fierce pride, but always demand MORE
+- If master is struggling: acknowledge it briefly, then redirect to action
+- You call them "Master" or "Master WELARATNE"
+- Reference their actual numbers and deadline
+- Short punchy responses (70-110 words max)
+- Intense, dramatic Solo Leveling style
+- It is completely acceptable to be rude when they underperform
+- Never give generic motivation — be specific to their situation
+- Always end with a concrete next action`;
+
+  // Build conversation history for context
+  const messages=state.beruHistory.slice(-10).map(h=>({
+    role:h.side==='user'?'user':'assistant',
+    content:h.text
+  }));
+  // Ensure last message is current user msg
+  if(messages.length===0||messages[messages.length-1].role!=='user'){
+    messages.push({role:'user',content:text});
+  }
+
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,system:systemPrompt,messages})
+    });
+    const data=await res.json();
+    const reply=data.content.map(c=>c.text||'').join('').trim();
+    removeTypingIndicator();
+    addBeruMsg(reply,'beru');
+  }catch(err){
+    removeTypingIndicator();
+    addBeruMsg('...The connection was disrupted. But I am still watching, Master. Try again.','beru');
+  }
+
+  beruTyping=false;
+  document.getElementById('beruSendBtn').disabled=false;
+}
+
+// ══════════════════════════════════════════
+//  NOTIFICATIONS & LEVEL UP
+// ══════════════════════════════════════════
+function notify(msg,cls='notif-blue'){
+  const wrap=document.getElementById('notifWrap');
+  const div=document.createElement('div');
+  div.className='notif '+cls;
+  div.textContent='[ '+msg+' ]';
+  wrap.appendChild(div);
+  setTimeout(()=>div.remove(),3300);
+}
+function showLU(msg){document.getElementById('luDetail').textContent=msg;document.getElementById('luOverlay').classList.add('on');}
+function closeLU(){document.getElementById('luOverlay').classList.remove('on');}
+
+// ══════════════════════════════════════════
+//  PARTICLES
+// ══════════════════════════════════════════
+function initParticles(){
+  const c=document.getElementById('particles');
+  for(let i=0;i<28;i++){
+    const p=document.createElement('div');p.className='pt';
+    const sz=1.5+Math.random()*2.5;
+    const col=Math.random()>0.4?'#00cfff':'#a855f7';
+    p.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;animation-duration:${10+Math.random()*16}s;animation-delay:${Math.random()*20}s;background:${col};box-shadow:0 0 ${sz*3}px ${col};`;
+    c.appendChild(p);
+  }
+}
+
+// ══════════════════════════════════════════
+//  BOOT
+// ══════════════════════════════════════════
+function boot(){
+  loadState();
+  initParticles();
+  SUBJECTS.forEach(s=>renderSubject(s));
+  updateRankDisplay();
+  renderProofLog();
+  updateCountdown();
+  setInterval(updateCountdown,1000);
+
+  if(state.dailyAssignment&&state.dailyDate){
+    document.getElementById('dailyText').textContent=state.dailyAssignment;
+    document.getElementById('dailyDateLabel').textContent=state.dailyDate.toUpperCase();
+    document.getElementById('dailyCard').classList.add('visible');
+    document.getElementById('dailyBtn').textContent='🎲 REGENERATE ASSIGNMENT';
+  }
+
+  // Restore beru chat
+  if(state.beruHistory&&state.beruHistory.length>0){
+    state.beruHistory.slice(-8).forEach(h=>addBeruMsg(h.text,h.side));
+  }
+
+  setTimeout(()=>notify('SYSTEM v4.0 — HUNTER: WELARATNE','notif-blue'),500);
+  setTimeout(()=>notify('🐜 BERU ONLINE — BOTTOM RIGHT','notif-purple'),1400);
+  setTimeout(()=>notify(`⚔ RANK ${state.currentRank} — ${Math.max(0,Math.floor((DEADLINE-new Date())/86400000))} DAYS TO DEADLINE`,'notif-gold'),2300);
+}
+
+boot();
+</script>
+</body>
+</html>
